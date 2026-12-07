@@ -5,8 +5,8 @@
 
 # .NET / C#
 .mono/
-bin/
-obj/
+/bin/
+/obj/
 *.user
 mono_crash.*.json
 
