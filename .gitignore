@@ -17,3 +17,6 @@ mono_crash.*.json
 
 # Exports (Steam builds go here, never commit them)
 /exports/
+
+# Godot temp copies of locked GDExtension DLLs (Windows)
+addons/**/~*
