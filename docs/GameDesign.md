@@ -47,16 +47,17 @@ In most road-building games the road is the goal. Here the road is **logistics**
 ## Roadmap (one step at a time)
 - [x] **Step 1**: project setup, test ground, builder camera
 - [x] **Step 2**: terrain: Terrain3D, generator (hills, river valley, base camp), TerrainService height queries
-- [ ] **Step 3**: road tool: click points to draw a spline road that conforms to the terrain
-- [ ] **Step 4**: drivable vehicle (VehicleBody3D) with mud and slope handling
-- [ ] **Step 5**: resource deposits and extractors
-- [ ] **Step 6**: haul trucks that follow the road network (pathfinding on a road graph)
-- [ ] **Step 7**: factory buildings and recipes (ore → gravel/asphalt/beams)
-- [ ] **Step 8**: road tiers and bridges using factory output
-- [ ] **Step 9**: UI: build menu, inventory, objectives
-- [ ] **Step 10**: save/load
-- [ ] **Step 11**: first full region, playtest, polish
-- [ ] **Step 12**: Steam integration (achievements, cloud saves), store page, builds
+- [x] **Step 3**: ground textures (Poly Haven CC0), slope/valley painting, taiga atmosphere
+- [ ] **Step 4**: road tool: click points to draw a spline road that conforms to the terrain
+- [ ] **Step 5**: drivable vehicle (VehicleBody3D) with mud and slope handling
+- [ ] **Step 6**: resource deposits and extractors
+- [ ] **Step 7**: haul trucks that follow the road network (pathfinding on a road graph)
+- [ ] **Step 8**: factory buildings and recipes (ore → gravel/asphalt/beams)
+- [ ] **Step 9**: road tiers and bridges using factory output
+- [ ] **Step 10**: UI: build menu, inventory, objectives
+- [ ] **Step 11**: save/load
+- [ ] **Step 12**: first full region, playtest, polish
+- [ ] **Step 13**: Steam integration (achievements, cloud saves), store page, builds
 
 ## Open questions
 - Exact era (affects vehicles: ZIL-157, GAZ-66, KrAZ-255, DT-75...). Use fictional
