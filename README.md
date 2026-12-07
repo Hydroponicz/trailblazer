@@ -9,4 +9,8 @@ A 3D road-building and factory logistics game made with **Godot 4.7.2 (.NET / C#
 
 Controls: WASD/arrows pan · Q/E rotate · mouse wheel zoom · middle mouse drag orbit.
 
-See [docs/GameDesign.md](docs/GameDesign.md) for the design and roadmap.
+## Branches
+- `main`: stable releases
+- `preview`: features in development (open pull requests here)
+
+See [docs/Workflow.md](docs/Workflow.md) for the full workflow, and [docs/GameDesign.md](docs/GameDesign.md) for the design and roadmap.

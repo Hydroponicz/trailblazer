@@ -1,0 +1,41 @@
+name: Build
+
+on:
+  push:
+    branches: [main, preview]
+  pull_request:
+    branches: [main, preview]
+
+jobs:
+  build:
+    name: C# build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore Trailblazer.csproj
+
+      - name: Build
+        run: dotnet build Trailblazer.csproj --no-restore -c Debug -warnaserror
+
+  # Only preview (or an urgent hotfix/* branch) may be merged into main.
+  main-source-check:
+    name: Main only accepts preview
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" = "preview" ] || [[ "$HEAD_REF" == hotfix/* ]]; then
+            echo "OK: $HEAD_REF -> main"
+          else
+            echo "::error::Pull requests into main must come from 'preview' (or a hotfix/* branch). Target 'preview' instead."
+            exit 1
+          fi
