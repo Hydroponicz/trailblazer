@@ -1,0 +1,19 @@
+# Godot 4
+.godot/
+/android/
+*.tmp
+
+# .NET / C#
+.mono/
+bin/
+obj/
+*.user
+mono_crash.*.json
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+
+# Exports (Steam builds go here, never commit them)
+/exports/
