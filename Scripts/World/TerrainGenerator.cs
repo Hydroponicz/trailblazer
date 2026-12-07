@@ -18,6 +18,10 @@ namespace Trailblazer.World;
 [GlobalClass]
 public partial class TerrainGenerator : Node
 {
+	// Declared before any [ExportGroup] so the button sits at the top of the Inspector.
+	[ExportToolButton("Generate Terrain")]
+	public Callable GenerateButton => Callable.From(Generate);
+
 	[Export] public NodePath TerrainPath = "../Terrain3D";
 
 	[ExportGroup("Size")]
@@ -40,9 +44,6 @@ public partial class TerrainGenerator : Node
 	[ExportGroup("Base camp")]
 	[Export] public float BaseCampRadius = 70f;  // fully flat inside this radius
 	[Export] public float BaseCampBlend = 120f;  // then blends back into the hills
-
-	[ExportToolButton("Generate Terrain")]
-	public Callable GenerateButton => Callable.From(Generate);
 
 	public void Generate()
 	{
