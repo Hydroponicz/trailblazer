@@ -46,7 +46,7 @@ In most road-building games the road is the goal. Here the road is **logistics**
 
 ## Roadmap (one step at a time)
 - [x] **Step 1**: project setup, test ground, builder camera
-- [ ] **Step 2**: terrain (heightmap and noise hills) with collision
+- [x] **Step 2**: terrain: Terrain3D, generator (hills, river valley, base camp), TerrainService height queries
 - [ ] **Step 3**: road tool: click points to draw a spline road that conforms to the terrain
 - [ ] **Step 4**: drivable vehicle (VehicleBody3D) with mud and slope handling
 - [ ] **Step 5**: resource deposits and extractors

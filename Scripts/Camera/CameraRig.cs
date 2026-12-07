@@ -1,4 +1,5 @@
 using Godot;
+using Trailblazer.World;
 
 namespace Trailblazer.Camera;
 
@@ -21,6 +22,8 @@ public partial class CameraRig : Node3D
 	[Export] public float RotateSpeed = 90f;        // degrees/second for Q/E
 	[Export] public float MouseOrbitSensitivity = 0.25f;
 	[Export] public float Smoothing = 10f;          // higher = snappier
+	[Export] public float MapLimit = 1000f;         // how far from the centre the camera may pan (metres)
+	[Export] public float MinCameraClearance = 3f;  // keep the camera at least this far above the ground
 
 	[ExportGroup("Zoom")]
 	[Export] public float StartZoom = 40f;
@@ -101,6 +104,12 @@ public partial class CameraRig : Node3D
 			_targetPosition += direction * PanSpeed * zoomFactor * dt;
 		}
 
+		// Stay inside the map and follow the ground height
+		_targetPosition.X = Mathf.Clamp(_targetPosition.X, -MapLimit, MapLimit);
+		_targetPosition.Z = Mathf.Clamp(_targetPosition.Z, -MapLimit, MapLimit);
+		if (TerrainService.Instance != null)
+			_targetPosition.Y = TerrainService.Instance.HeightAt(_targetPosition);
+
 		// --- Rotate ---
 		if (Input.IsPhysicalKeyPressed(Key.Q)) _targetYaw += RotateSpeed * dt;
 		if (Input.IsPhysicalKeyPressed(Key.E)) _targetYaw -= RotateSpeed * dt;
@@ -121,5 +130,14 @@ public partial class CameraRig : Node3D
 		RotationDegrees = new Vector3(0, _yaw, 0);
 		_pitchNode.RotationDegrees = new Vector3(_pitch, 0, 0);
 		_camera.Position = new Vector3(0, 0, _zoom);
+
+		// Don't let the camera dip below a hill between it and the pivot.
+		if (TerrainService.Instance != null)
+		{
+			Vector3 cameraPosition = _camera.GlobalPosition;
+			float minY = TerrainService.Instance.HeightAt(cameraPosition) + MinCameraClearance;
+			if (cameraPosition.Y < minY)
+				Position += Vector3.Up * (minY - cameraPosition.Y);
+		}
 	}
 }

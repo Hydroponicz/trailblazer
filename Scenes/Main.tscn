@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/Camera/CameraRig.cs" id="1_rig"]
+[ext_resource type="Script" path="res://Scripts/World/TerrainGenerator.cs" id="2_gen"]
+[ext_resource type="Script" path="res://Scripts/World/TerrainService.cs" id="3_svc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 
@@ -13,15 +15,6 @@ sky = SubResource("Sky")
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="StandardMaterial3D" id="GroundMat"]
-albedo_color = Color(0.36, 0.45, 0.25, 1)
-
-[sub_resource type="PlaneMesh" id="GroundMesh"]
-material = SubResource("GroundMat")
-size = Vector2(200, 200)
-
-[sub_resource type="WorldBoundaryShape3D" id="GroundShape"]
-
 [node name="Main" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -31,13 +24,14 @@ environment = SubResource("Env")
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Terrain3D" type="Terrain3D" parent="."]
+data_directory = "res://Terrain/Data"
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
-mesh = SubResource("GroundMesh")
+[node name="TerrainGenerator" type="Node" parent="."]
+script = ExtResource("2_gen")
 
-[node name="Collision" type="CollisionShape3D" parent="Ground"]
-shape = SubResource("GroundShape")
+[node name="TerrainService" type="Node" parent="."]
+script = ExtResource("3_svc")
 
 [node name="CameraRig" type="Node3D" parent="."]
 script = ExtResource("1_rig")
@@ -46,4 +40,4 @@ script = ExtResource("1_rig")
 
 [node name="Camera" type="Camera3D" parent="CameraRig/Pitch"]
 current = true
-far = 1000.0
+far = 4000.0
