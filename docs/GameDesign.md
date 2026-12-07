@@ -1,7 +1,13 @@
 # Trailblazer — Game Design Doc (living draft)
 
+## Decisions so far
+- **Setting:** the Soviet Union, roughly 1950s to 1970s. Remote Siberian or taiga regions,
+  developed under Five-Year Plan directives.
+- **Art style:** as realistic as possible. Assets are made with Meshy, then cleaned up for real-time use.
+- **Players:** single player only.
+
 ## Pitch
-You are the advance crew for an automated frontier factory. **Your factory makes the
+You are the advance crew for a new industrial *kombinat* (combine) in the wilderness. **Your factory makes the
 roads, and the roads feed your factory.** Drive heavy vehicles through rough terrain,
 lay roads and bridges, and connect raw resource deposits to a growing production
 chain. Better roads move more resources, which makes better road materials, which lets
@@ -13,8 +19,19 @@ In most road-building games the road is the goal. Here the road is **logistics**
 - Automated haul trucks move resources from deposits to your factory **only on roads you built**.
 - Road quality sets truck speed and how much they carry: dirt track → gravel → asphalt → highway.
 - Higher-tier road materials (gravel, asphalt, steel bridge beams) come **out of the factory**.
-- Each region ends at an objective (for example: reach the next valley's deposits, or
-  build a route to a launch site or rail head) that unlocks the next, harder region.
+- Each region is a **Five-Year Plan directive** from the ministry: quotas such as
+  "deliver 500 t of timber to the railhead" or "connect the mine to the smelter".
+  Meeting the plan unlocks the next, harder region and new equipment.
+
+## Progression: by hand → machines → automation
+1. **By hand (opening ~20-30 min):** cut a track with shovel and axe, lay timber corduroy
+   over mud, and dump gravel from a single truck. It is slow and physical on purpose, so the
+   player feels every metre.
+2. **Machines:** bulldozer, grader, roller and asphalt paver. The same jobs, done much faster.
+3. **Automation:** worker brigades and haul convoys run routes you designed.
+   The manual phase makes automation feel earned (like hand-mining early in Satisfactory).
+   Rules: keep it short, give it great feedback (deforming mud, visible progress), and
+   never make the player do it by hand again once it is automated.
 
 ## Core loop
 1. **Scout** the region in a vehicle. Find deposits, dangerous terrain and possible routes.
@@ -42,6 +59,7 @@ In most road-building games the road is the goal. Here the road is **logistics**
 - [ ] **Step 12**: Steam integration (achievements, cloud saves), store page, builds
 
 ## Open questions
-- Setting: realistic frontier (1950s-style construction), or an alien or colony planet?
-- Single player only, or co-op later? (Co-op has to be planned early.)
-- Art style: low-poly stylized (fast to make solo) or realistic?
+- Exact era (affects vehicles: ZIL-157, GAZ-66, KrAZ-255, DT-75...). Use fictional
+  look-alike designs and names on Steam to avoid trademark issues.
+- Meshy asset pipeline: decimation, LODs, PBR materials, scale and collision. Check that
+  your Meshy plan allows commercial use.
